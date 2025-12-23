@@ -1,0 +1,41 @@
+﻿@model IReadOnlyList<TripViewModel>
+@{ 
+	ViewBag.Title = "مرحله دوم | انتخاب سفر";
+	ViewBag.CssTitle = "success";
+}
+<table color="warning">
+	<thead>
+		<tr>
+			<td>ردیف</td>
+			<th>کشور</th>
+			<th>استان</th>
+			<th>شهر</th>
+			<th>عملیات</th>
+		</tr>
+	</thead>
+	<tbody>
+		@if (Model is not null && Model.Any())
+		{
+			foreach (var trip in Model.Select((item, index) => new { item, index }))
+			{
+				<tr>
+					<td>@(trip.index + 1)</td>
+					<td>@trip.item.Country</td>
+					<td>@trip.item.State</td>
+					<td>@trip.item.City</td>
+					<td>
+						<a asp-action="ReserveTicket" asp-route-id="@trip.item.Id" class="btn btn-success btn-sm">انتخاب سفر</a> 
+					</td>
+				</tr>
+			}
+		}
+		else
+		{
+			<tr>
+				<td colspan="5">
+					<p class="alert alert-warning text-center">هیچ مشخصات سفری یافت نشد</p>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

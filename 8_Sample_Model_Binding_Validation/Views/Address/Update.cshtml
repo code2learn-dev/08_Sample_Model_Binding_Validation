@@ -1,0 +1,96 @@
+﻿@model CrudPassengerAddressViewModel
+@{
+	ViewBag.Title = $" ویرایش آدرس مسافر {Model.FirstName} {Model.LastName}";
+	ViewBag.CssTitle = "success";
+
+	IReadOnlyList<LinkViewModel>? links = [];
+	if (TempData.ContainsKey("Links"))
+	{
+		links = JsonConvert.DeserializeObject<
+			IReadOnlyList<LinkViewModel>>(TempData["Links"].ToString());
+	}
+
+	string image = string.Empty;
+	if (TempData.ContainsKey("Image"))
+	{
+		image = TempData.Peek("Image")?.ToString() ?? string.Empty;
+	}
+}
+@section styles {
+	<style>
+		#image {
+			width: 100%;
+			height: auto;
+			opacity: 0.0;
+			transition: .3s ease-in;
+		}
+	</style>
+}
+<section class="card">
+	<artible class="card-body">
+		<div class="row">
+			<aside class="col-md-3">
+				<img id="image" src="@image" class="img-thumbnail" />
+			</aside>
+			<aside class="col-md-9">
+				<div class="mt-3">
+					<span class="alert alert-warning p-1">نام مسافر</span>
+					<input asp-for="FirstName" disabled="disabled" class="form-control">
+				</div>
+				<div class="mt-3">
+					<span class="alert alert-warning p-1">نام حانوادگی مسافر</span>
+					<input asp-for="LastName" disabled="disabled" class="form-control">
+				</div>
+				<div class="mt-3">
+					<span class="alert alert-warning p-1">کد ملی</span>
+					<input asp-for="NationalCode" disabled="disabled" class="form-control">
+				</div>
+				<div class="mt-3">
+					<span class="alert alert-warning p-1">نام پدر</span>
+					<input asp-for="FatherName" disabled="disabled" class="form-control">
+				</div>
+			</aside>
+		</div>
+	</artible>
+</section>
+<section class="card mt-4">
+	<section class="card-body">
+		<form method="post">
+			<input type="hidden" asp-for="Address.Id" />
+			<input type="hidden" asp-for="Address.PassengerId" />
+			<div class="mt-3">
+				<label asp-for="Address.Country"></label>
+				<input asp-for="Address.Country" class="form-control" />
+				<span asp-validation-for="Address.Country" class="text-danger"></span>
+			</div>
+			<div class="mt-3">
+				<label asp-for="Address.State"></label>
+				<input asp-for="Address.State" class="form-control" />
+				<span asp-validation-for="Address.State" class="text-danger"></span>
+			</div>
+			<div class="mt-3">
+				<label asp-for="Address.City"></label>
+				<input asp-for="Address.City" class="form-control" />
+				<span asp-validation-for="Address.City" class="text-danger"></span>
+			</div>
+			<div class="mt-3">
+				<label asp-for="Address.Street"></label>
+				<input asp-for="Address.Street" class="form-control" />
+				<span asp-validation-for="Address.Street" class="text-danger"></span>
+			</div>
+			<div class="mt-3">
+				<label asp-for="Address.PostalCode"></label>
+				<input asp-for="Address.PostalCode" class="form-control" />
+				<span asp-validation-for="Address.PostalCode" class="text-danger"></span>
+			</div>
+			<action-list list="@links"></action-list>
+		</form>
+	</section>
+</section>
+@section scripts {
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
+			document.getElementById('image').style.opacity = '1.0';
+		});
+	</script>
+}

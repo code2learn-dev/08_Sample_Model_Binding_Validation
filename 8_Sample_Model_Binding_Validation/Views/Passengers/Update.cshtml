@@ -1,0 +1,73 @@
+﻿@model UpdatePassengerViewModel
+@{
+	ViewBag.Title = "ویرایش اطلاعات مسافر";
+	ViewBag.CssTitle = "success";
+
+	IReadOnlyList<LinkViewModel>? links = [];
+	if (TempData.ContainsKey("Links"))
+	{
+		links = JsonConvert.DeserializeObject<
+			IReadOnlyList<LinkViewModel>>(TempData["Links"]?.ToString() ?? string.Empty);
+	}
+
+	string image = string.Empty;
+	if (TempData.ContainsKey("Image"))
+	{
+		image = TempData.Peek("Image")?.ToString() ?? string.Empty;
+	}
+}
+@section styles {
+	<link href="~/lib/passenger.style.css" rel="stylesheet" />
+}
+<form name="edit" method="post" asp-action="Update" enctype="multipart/form-data">
+	<div class="text-danger" asp-validation-summary="ModelOnly"></div>
+	<input type="hidden" asp-for="Id" />
+	<input type="hidden" asp-for="Image" />
+	<input type="hidden" value="@image" id="default-image" />
+	<section class="row">
+		<aside class="col-md-4">
+			<div class="image-container">
+				<div class="image-container-box">
+					<img id="image" class="img-thumbnail" src="@image" />
+				</div>
+				<div class="text-center image-btn-box">
+					<a id="add-image" class="btn btn-success btn-sm">انتخاب تصویر جدید</a>
+					<a id="load-default-image" class="btn btn-danger btn-sm">تصویر اولیه</a>
+					<input id="input-file" asp-for="File" accept="image/png, image/jpeg, image/jpg" />
+					<span asp-validation-for="File" class="text-danger" id="file-validation-message"></span>
+				</div>
+			</div>
+		</aside>
+		<aside class="col-md-8">
+			<div class="mt-3">
+				<label asp-for="FirstName"></label>
+				<input asp-for="FirstName" class="form-control" />
+				<span asp-validation-for="FirstName" class="text-danger"></span>
+			</div>
+			<div class="mt-3">
+				<label asp-for="LastName"></label>
+				<input asp-for="LastName" class="form-control" />
+				<span asp-validation-for="LastName" class="text-danger"></span>
+			</div>
+			<div class="mt-3">
+				<label asp-for="NationalCode"></label>
+				<input asp-for="NationalCode" class="form-control" />
+				<span asp-validation-for="NationalCode" class="text-danger"></span>
+			</div>
+			<div class="mt-3">
+				<label asp-for="Age"></label>
+				<input asp-for="Age" class="form-control" />
+				<span asp-validation-for="Age" class="text-danger"></span>
+			</div>
+			<div class="mt-3">
+				<label asp-for="FatherFirstName"></label>
+				<input asp-for="FatherFirstName" class="form-control" />
+				<span asp-validation-for="FatherFirstName" class="text-danger"></span>
+			</div>
+			<action-list list="links"></action-list>
+		</aside>
+	</section>
+</form>
+@section scripts {
+	<script src="~/scripts/passenger.script.js"></script>
+}

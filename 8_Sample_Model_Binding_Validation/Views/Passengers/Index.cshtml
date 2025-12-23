@@ -1,0 +1,52 @@
+﻿@model IEnumerable<PassengerViewModel>
+@{
+	ViewBag.Title = "لیست مسافرین";
+	ViewBag.CssTitle = "info";
+
+	IReadOnlyList<LinkViewModel>? links = [];
+	if (TempData.ContainsKey("Links"))
+	{
+		links = JsonConvert.DeserializeObject<
+			IReadOnlyList<LinkViewModel>>(TempData["Links"].ToString());
+	}
+}
+<table color="warning">
+	<thead>
+		<tr>
+			<td>ردیف</td>
+			<th>نام</th>
+			<th>نام خانوادگی</th>
+			<th>کد ملی</th>
+			<th>عملیات</th>
+		</tr>
+	</thead>
+	<tbody>
+		@if (Model is not null && Model.Any())
+		{
+			foreach (var passenger in Model.Select((item, index) => new { item, index }))
+			{
+				<tr>
+					<td>@(passenger.index + 1)</td>
+					<td>@passenger.item.FirstName</td>
+					<td>@passenger.item.LastName</td>
+					<td>@passenger.item.NationalCode</td>
+					<td>
+						<a asp-action="AddressList" asp-route-id="@passenger.item.Id" class="btn btn-warning btn-sm">آدرس ها</a>
+						<a asp-action="Update" asp-route-id="@passenger.item.Id" class="btn btn-success btn-sm">ویرایش</a>
+						<a asp-action="Details" asp-route-id="@passenger.item.Id" class="btn btn-info btn-sm">جزئیات</a>
+						<a asp-action="Delete" asp-route-id="@passenger.item.Id" class="btn btn-danger btn-sm">حذف</a>
+					</td>
+				</tr>
+			}
+		}
+		else
+		{
+			<tr>
+				<td colspan="5">
+					<p class="alert alert-warning text-center">هیچ مسافری یافت نشد</p>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
+<action-list list="links"></action-list>

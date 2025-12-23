@@ -1,0 +1,32 @@
+﻿@model CrudTripViewModel
+@{
+	ViewBag.Title = "ویرایش سفر";
+	ViewBag.CssTitle = "success";
+
+	IReadOnlyList<LinkViewModel>? links = [];
+	if (TempData.ContainsKey("Links"))
+	{
+		links = JsonConvert.DeserializeObject<
+			IReadOnlyList<LinkViewModel>>(TempData["Links"].ToString());
+	}
+}
+<form method="post">
+	<input type="hidden" asp-for="Id" />
+	<div class="text-danger" asp-validation-summary="ModelOnly"></div>
+	<div class="mt-3">
+		<label asp-for="Country"></label>
+		<input asp-for="Country" class="form-control" />
+		<span asp-validation-for="Country" class="text-danger"></span>
+	</div>
+	<div class="mt-3">
+		<label asp-for="State"></label>
+		<input asp-for="State" class="form-control" />
+		<span asp-validation-for="State" class="text-danger"></span>
+	</div>
+	<div class="mt-3">
+		<label asp-for="City"></label>
+		<input asp-for="City" class="form-control" />
+		<span asp-validation-for="City" class="text-danger"></span>
+	</div>
+	<action-list list="@links"></action-list>
+</form> 

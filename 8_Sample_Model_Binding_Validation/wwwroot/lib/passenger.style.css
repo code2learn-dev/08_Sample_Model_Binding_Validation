@@ -1,0 +1,32 @@
+﻿.image-container {
+	height: auto;
+	border: 1px solid #999;
+	box-shadow: 0 0 1.4rem -.6rem #666;
+	border-radius: .4rem;
+	position: relative;
+}
+.image-container-box { 
+	min-height: 14rem;
+	text-align: center;
+}
+.image-container-box img {
+	display : none;
+	opacity: 0.0;
+	transition: .4s ease-in;
+	object-fit: contain;
+	margin: 0 auto;
+}
+.image-btn-box {
+	margin-top: 1rem;
+	padding-bottom: 1.4rem;
+}
+.image-btn-box span {
+	width: 100%;
+	display: block;
+}
+input#input-file { 
+	visibility: hidden;
+	position: absolute;
+	bottom: 0;
+	right: 0;
+}

@@ -1,0 +1,14 @@
+﻿@model string
+@{
+	ViewBag.Title = "نگاشت مقدار مشخص شده در هدر Accept";
+	ViewBag.CssTitle = "info";
+}
+@if (string.IsNullOrEmpty(Model))
+{
+	<p class="alert alert-warning">@Model</p>
+}
+
+<form method="post">
+	<p class="alert alert-warning">ارسال فرم و دریافت هدر با استفاده از model binding</p>
+	<button class="btn btn-success">ارسال</button>
+</form>

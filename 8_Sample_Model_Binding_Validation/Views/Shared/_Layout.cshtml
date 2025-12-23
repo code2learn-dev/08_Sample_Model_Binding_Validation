@@ -1,0 +1,112 @@
+﻿@using Microsoft.EntityFrameworkCore.Metadata.Internal
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa">
+
+<head>
+	<meta name="viewport" content="width=device-width" />
+	<title>@ViewBag.Title</title>
+	<link href="~/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+	<style>
+		.navbar {
+			border-radius: .4rem;
+			border: 1px solid #666;
+			box-shadow: 0 0 1.7rem -.5rem #999;
+			margin: 1.5rem 0;
+		}
+
+		.card {
+			border-radius: .4rem;
+			border: 1px solid #999;
+			box-shadow: 0 0 1.5rem -.5rem #999;
+		}
+
+		#messages-list {
+			display: none;
+			opacity: 0.0;
+			position: fixed;
+			bottom: -.5rem;
+			left: 1.5rem;
+			transition: .4s ease-in;
+			z-index: 2;
+		}
+
+		.input-validation-error {
+			border: 1px solid #7c1c1c;
+			box-shadow: 0 0 1.5rem -.6rem #ff0000;
+		}
+		input.form-control:is(:focus, :active) {
+			outline: none;
+			border: 1px solid #1c7c44;
+			box-shadow: 0 0 1.5rem -.6rem #12cc71;
+		}
+	</style>
+	@RenderSection("styles", false)
+</head>
+
+<body>
+	<header class="container">
+		<nav class="navbar navbar-expand-lg navbar-light bg-light">
+			<div class="container-fluid">
+				<a class="navbar-brand" href="/">Code2Learn</a>
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="navbarNav">
+					<ul class="navbar-nav ms-auto">
+						<li class="nav-item">
+							<a class="nav-link" asp-controller="Home" asp-action="Index">صفحه اصلی</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" asp-controller="Passengers" asp-action="Index">مسافرین</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" asp-controller="Trip" asp-action="Index">مدیریت سفرها</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" asp-controller="Ticket" asp-action="Index">مدیریت بلیت ها</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" asp-controller="Sample" asp-action="Index">Sample Model Binding</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+	<section class="container">
+		<aside class="card">
+			<div class="card-body">
+				<h5 class="card-title alert alert-@ViewBag.CssTitle">@ViewBag.Title</h5>
+				<partial name="PrintMessages" />
+				@RenderBody()
+			</div>
+		</aside>
+	</section>
+	<script src="~/scripts/jquery.min.js"></script>
+	<script src="~/scripts/jquery.validate.min.js"></script>
+	<script src="~/scripts/jquery.validate.unobtrusive.min.js"></script>
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+			var messagesList = document.getElementById("messages-list");
+			if (messagesList) {
+				messagesList.style.display = "block";
+				setTimeout(function () {
+					messagesList.style.opacity = "1.0";
+					messagesList.style.bottom = "2rem";
+				}, 100);
+
+				setTimeout(() => {
+					messagesList.style.opacity = "0.0";
+					messagesList.style.bottom = "-.5rem";
+				}, 3000);
+				setTimeout(() => {
+					messagesList.style.display = "none";
+				}, 3500);
+			}
+		});
+	</script>
+	@RenderSection("scripts", false)
+</body>
+
+</html>

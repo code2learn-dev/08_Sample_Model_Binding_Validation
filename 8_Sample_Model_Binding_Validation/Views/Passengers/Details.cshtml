@@ -1,0 +1,68 @@
+﻿@model DeletePassengerViewModel
+@{
+	ViewBag.Title = "اطلاعات مسافر";
+	ViewBag.CssTitle = "info";
+	IReadOnlyList<LinkViewModel>? links = [];
+	if (TempData.ContainsKey("Links"))
+	{
+		links = JsonConvert.DeserializeObject<
+			IReadOnlyList<LinkViewModel>>(TempData["Links"]?.ToString() ?? string.Empty);
+	}
+
+	string image = string.Empty;
+	if (TempData.ContainsKey("Image"))
+	{
+		image = TempData.Peek("Image")?.ToString() ?? string.Empty;
+	}
+}
+@section styles {
+	<link href="~/lib/passenger.style.css" rel="stylesheet" />
+}
+<form name="edit" method="post" asp-action="Delete" enctype="multipart/form-data">
+	<div class="text-danger" asp-validation-summary="ModelOnly"></div>
+	<input type="hidden" asp-for="Id" />
+	<input type="hidden" asp-for="Image" />
+	<input type="hidden" value="@image" id="default-image" />
+	<section class="row">
+		<aside class="col-md-4">
+			<div class="image-container">
+				<div class="image-container-box">
+					<img id="image" class="img-thumbnail" src="@image" />
+				</div>
+			</div>
+		</aside>
+		<aside class="col-md-8">
+			<div class="mt-3">
+				<label asp-for="FirstName"></label>
+				<input asp-for="FirstName" class="form-control" disabled="disabled" />
+			</div>
+			<div class="mt-3">
+				<label asp-for="LastName"></label>
+				<input asp-for="LastName" class="form-control" disabled="disabled" />
+			</div>
+			<div class="mt-3">
+				<label asp-for="NationalCode"></label>
+				<input asp-for="NationalCode" class="form-control" disabled="disabled" />
+			</div>
+			<div class="mt-3">
+				<label asp-for="Age"></label>
+				<input asp-for="Age" class="form-control" disabled="disabled" />
+			</div>
+			<div class="mt-3">
+				<label asp-for="FatherFirstName"></label>
+				<input asp-for="FatherFirstName" class="form-control" disabled="disabled" />
+			</div>
+			<action-list list="links"></action-list>
+		</aside>
+	</section>
+</form>
+@section scripts {
+	<script>
+		const image = document.getElementById('image');
+		image.style.display = 'block';
+		setTimeout(() => {
+			image.style.opacity = '1.0';
+		}, 200);
+	</script>
+}
+

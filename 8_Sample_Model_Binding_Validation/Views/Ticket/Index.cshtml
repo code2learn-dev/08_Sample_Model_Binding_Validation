@@ -1,0 +1,50 @@
+﻿@model IEnumerable<TicketViewModel>
+@{
+	ViewBag.Title = "لیست بلیت ها";
+	ViewBag.CssTitle = "info"; 
+}
+<table color="warning">
+	<thead>
+		<tr>
+			<td>ردیف</td>
+			<th>نام مسافر</th>
+			<th>کد ملی</th>
+			<th>تاریخ بلیت</th>
+			<th>قیمت</th>
+			<th>عملیات</th>
+		</tr>
+	</thead>
+	<tbody>
+		@if (Model is not null && Model.Any())
+		{
+			foreach (var ticket in Model.Select((item, index) => new {item, index}))
+			{
+				<tr>
+					<td>@(ticket.index + 1)</td>
+					<td>@ticket.item.PassengerName</td>
+					<td>@ticket.item.PassengerNationaCode</td>
+					<td>@ticket.item.FlightDate</td>
+					<td>@($"{ticket.item.Price:n0} تومان")</td>
+					<td> 
+						<a asp-action="Edit" asp-route-id="@ticket.item.Id" class="btn btn-success btn-sm">ویرایش</a>
+						<a asp-action="Details" asp-route-id="@ticket.item.Id" class="btn btn-info btn-sm">جزئیات</a>
+						<a asp-action="Delete" asp-route-id="@ticket.item.Id" class="btn btn-danger btn-sm">حذف</a>
+					</td>
+				</tr>
+			}
+		}
+		else
+		{
+			<tr>
+				<td colspan="6">
+					<p class="alert alert-warning text-center">بلیتی ثبت نشده است</p>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
+<section class="card">
+	<section class="card-body text-start">
+		<a class="btn btn-success" asp-action="ChoisePassenger">ثبت بلیت جدید</a>
+	</section>
+</section>

@@ -1,0 +1,41 @@
+﻿@model IReadOnlyList<PassengerViewModel>
+@{
+	ViewBag.Title = "مرحله اول | انتخاب مسافر";
+	ViewBag.CssTitle = "info";
+}
+<table color="warning">
+	<thead>
+		<tr>
+			<td>ردیف</td>
+			<th>نام</th>
+			<th>نام خانوادگی</th>
+			<th>کد ملی</th>
+			<th>عملیات</th>
+		</tr>
+	</thead>
+	<tbody>
+		@if (Model is not null && Model.Any())
+		{
+			foreach (var passenger in Model.Select((item, index) => new { item, index }))
+			{
+				<tr>
+					<td>@(passenger.index + 1)</td>
+					<td>@passenger.item.FirstName</td>
+					<td>@passenger.item.LastName</td>
+					<td>@passenger.item.NationalCode</td>
+					<td> 
+						<a asp-action="ChoiseTrip" asp-route-id="@passenger.item.Id" class="btn btn-success btn-sm">انتخاب مسافر</a> 
+					</td>
+				</tr>
+			}
+		}
+		else
+		{
+			<tr>
+				<td colspan="5">
+					<p class="alert alert-warning text-center">داده های مسافری یافت نشد</p>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table> 

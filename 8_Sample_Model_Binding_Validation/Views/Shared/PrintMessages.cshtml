@@ -1,0 +1,12 @@
+﻿<div id="messages-list">
+	@if (Message.Messages is not null && Message.Messages.Count > 0)
+	{
+		foreach (var message in Message.Messages)
+		{
+			<div class="mt-2">
+				@Html.Raw(message)
+			</div>
+		}
+		Message.ClearMessages();
+	}
+</div>

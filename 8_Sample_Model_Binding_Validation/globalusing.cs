@@ -1,0 +1,6 @@
+﻿global using _8_Sample_Model_Binding_Validation.Models;
+global using _8_Sample_Model_Binding_Validation.Common;
+global using _8_Sample_Model_Binding_Validation.Validators;
+global using _8_Sample_Model_Binding_Validation.ViewModels.Trips;
+global using _8_Sample_Model_Binding_Validation.ViewModels.Passengers;
+global using _8_Sample_Model_Binding_Validation.ViewModels.Addressses;

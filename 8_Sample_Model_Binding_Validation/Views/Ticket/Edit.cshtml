@@ -1,0 +1,97 @@
+﻿@model CrudPassengerTicketViewModel
+@{
+	ViewBag.Title = "ویرایش بلیت";
+	ViewBag.CssTitle = "success";
+
+	string image = string.Empty;
+	if (TempData.ContainsKey("Image"))
+		image = TempData["Image"]?.ToString();
+}
+@section styles {
+	<link href="~/styles/jalalidatepicker.min.css" rel="stylesheet" />
+}
+<section class="card">
+	<artible class="card-body">
+		<div class="row">
+			<aside class="col-md-3">
+				<img id="image" src="@image" class="img-thumbnail" />
+			</aside>
+			<aside class="col-md-9">
+				<div class="mt-3">
+					<span class="alert alert-warning p-1">نام مسافر</span>
+					<input asp-for="Passenger.FirstName" disabled="disabled" class="form-control">
+				</div>
+				<div class="mt-3">
+					<span class="alert alert-warning p-1">نام خانوادگی مسافر</span>
+					<input asp-for="Passenger.LastName" disabled="disabled" class="form-control">
+				</div>
+				<div class="mt-3">
+					<span class="alert alert-warning p-1">کد ملی مسافر</span>
+					<input asp-for="Passenger.NationalCode" disabled="disabled" class="form-control">
+				</div>
+				<div class="mt-3">
+					<span class="alert alert-warning p-1">نام پدر</span>
+					<input asp-for="Passenger.FatherFirstName" disabled="disabled" class="form-control">
+				</div>
+			</aside>
+		</div>
+	</artible>
+</section>
+<section class="card mt-4">
+	<article class="card-body">
+		<h6 class="alert alert-warning">مقصد سفر</h6>
+		<div class="mt-3">
+			<span class="alert alert-warning p-1">کشور</span>
+			<input asp-for="TripViewModel.Country" disabled="disabled" class="form-control">
+		</div>
+		<div class="mt-3">
+			<span class="alert alert-warning p-1">استان</span>
+			<input asp-for="TripViewModel.State" disabled="disabled" class="form-control">
+		</div>
+		<div class="mt-3">
+			<span class="alert alert-warning p-1">شهر</span>
+			<input asp-for="TripViewModel.City" disabled="disabled" class="form-control">
+		</div>
+	</article>
+</section>
+<section class="card mt-4">
+	<article class="card-body">
+		<h6 class="alert alert-warning">فرم رزرو بلیت</h6>
+		<form method="post">
+			<input type="hidden" asp-for="TicketViewModel.Id" />
+			<input type="hidden" asp-for="Passenger.Id" />
+			<input type="hidden" asp-for="TripViewModel.Id" />
+			<div class="mt-3">
+				<label asp-for="TicketViewModel.FlightDate"></label>
+				<input asp-for="TicketViewModel.FlightDate" class="form-control" data-jdp data-jdp-only-date />
+				<span asp-validation-for="TicketViewModel.FlightDate" class="text-danger"></span>
+			</div>
+			<div class="mt-3">
+				<label asp-for="TicketViewModel.ReturnDate"></label>
+				<input asp-for="TicketViewModel.ReturnDate" class="form-control" data-jdp data-jdp-only-date />
+				<span asp-validation-for="TicketViewModel.ReturnDate" class="text-danger"></span>
+			</div>
+			<div class="mt-3">
+				<label asp-for="TicketViewModel.Price"></label>
+				<input asp-for="TicketViewModel.Price" class="form-control" />
+				<span asp-validation-for="TicketViewModel.Price" class="text-danger"></span>
+			</div>
+			<section class="card">
+				<article class="card-body text-start">
+					<button class="btn btn-success">ذخیره</button>
+					<a asp-action="Index" class="btn btn-warning">لیست بلیت ها</a>
+				</article>
+			</section>
+		</form>
+	</article>
+</section>
+@section scripts {
+	<script src="~/scripts/jalalidatepicker.min.js"></script>
+	<script>
+		jalaliDatepicker.startWatch({
+			minDate: "attr",
+			maxDate: "attr",
+			time: true,
+		});
+	</script>
+}
