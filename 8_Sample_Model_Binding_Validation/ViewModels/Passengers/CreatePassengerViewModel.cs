@@ -1,4 +1,5 @@
 ﻿using _8_Sample_Model_Binding_Validation.Validators;
+using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 
 namespace _8_Sample_Model_Binding_Validation.ViewModels.Passengers
@@ -18,6 +19,7 @@ namespace _8_Sample_Model_Binding_Validation.ViewModels.Passengers
 		[Display(Name = "کد ملی مسافر")]
 		[Required(AllowEmptyStrings = false, ErrorMessage = "کد ملی مسافر را وارد کنید")]
 		[RegularExpression(@"^(\d{10})$", ErrorMessage = "کد ملی باید یک عدد 10 رقمی باشد")]
+		[Remote("SearchByNationCode", "Passengers", ErrorMessage = "کد ملی قبلا ثبت شده است")] 
 		public string NationalCode { get; set; } = string.Empty;
 
 		[Display(Name = "سن مسافر")]

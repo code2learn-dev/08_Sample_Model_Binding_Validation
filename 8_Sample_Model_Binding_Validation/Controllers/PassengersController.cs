@@ -158,7 +158,19 @@ namespace _8_Sample_Model_Binding_Validation.Controllers
 
 			return deleteResult > 0 ? RedirectToAction(nameof(Index)) : View(model);
 		}
-		
+
+		public async Task<bool> SearchByNationCode(string? nationalCode)
+		{
+			if (string.IsNullOrEmpty(nationalCode)) return true;
+
+			if (nationalCode.Length < 10) return true;
+
+			Passenger? passenger = await _dbSet.Where(a => a.NationalCode == nationalCode).FirstOrDefaultAsync();
+			
+			return passenger == null;
+		}
+
+
 		public async Task<IActionResult> Details(int? id)
 		{
 			Passenger? passenger = await GetPassengerAsync(id);
